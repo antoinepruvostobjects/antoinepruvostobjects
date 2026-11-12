@@ -11,7 +11,7 @@
 :root {
   --bg: #f4f4f2;
   --fg: #111;
-  --muted: #7a7a7a;
+  --muted: #737373;
   --line: #e2e2df;
   --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   color-scheme: light;
@@ -42,7 +42,7 @@ html.night { --bg: #17181b; }
   .pform.on { transform: none; }
   .pform .pf-row { grid-template-columns: 1fr 1fr; }
 }
-html.night .intro { background: rgba(23, 24, 27, 0.6); } html.night .intro b { color: #ecebe8; } html.night .intro span { color: #9a9a9e; }
+html.night .intro { background: rgba(23, 24, 27, 0.7); border-color: rgba(236,235,232,.14); } html.night .intro b, html.night .cx a, html.night .cx a:hover span { color: #ecebe8; } html.night .intro span { color: #9a9a9e; } html.night .cx-head, html.night .cx li + li { border-color: rgba(236,235,232,.14); }
 html.night .tag { color: #ecebe8; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow: hidden; }
 #stage { position: fixed; inset: 0; }
@@ -66,12 +66,24 @@ header .back:hover { color: var(--fg); }
 .embed header, .embed .proto { display: none; }
 .embed .hint { bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
 .intro { position: fixed; z-index: 6; left: max(clamp(20px, 5vw, 120px), env(safe-area-inset-left, 0px)); bottom: max(clamp(22px, 4vh, 48px), env(safe-area-inset-bottom, 0px)); margin: 0; max-width: min(22em, 62vw); pointer-events: none; transition: opacity .8s ease, transform .8s ease; }
-.intro b { display: block; font-weight: 500; font-size: clamp(16px, .5vw + 12px, 22px); letter-spacing: .02em; color: var(--fg); }
-.intro span { display: block; margin-top: 4px; font-size: 13px; letter-spacing: .03em; color: var(--muted); }
+/* Cartouche : la légende du plan de l'atelier. Chaque ligne correspond à un objet de la scène */
+.intro { pointer-events: auto; width: min(380px, calc(100vw - 2 * max(clamp(20px, 5vw, 120px), env(safe-area-inset-left, 0px)) + 14px)); max-width: none; border: 1px solid var(--line); font-size: 14px; }
+.cx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+.cx-head b { font-weight: 500; font-size: 17px; letter-spacing: .01em; color: var(--fg); }
+.cx-head span { color: var(--muted); }
+.cx { list-style: none; margin: 0; padding: 0; }
+.cx li + li { border-top: 1px solid var(--line); }
+.cx a { display: grid; grid-template-columns: 5.2em 1fr; align-items: baseline; gap: 12px; min-height: 40px; padding: 11px 0 10px; color: var(--fg); text-decoration: none; outline: none; }
+.cx a b { font-weight: 500; letter-spacing: .02em; }
+.cx a span { color: var(--muted); }
+.cx a:hover b, .cx a.hot b, .cx a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cx a:hover span, .cx a.hot span, .cx a:focus-visible span { color: var(--fg); }
+.cx a:focus-visible { box-shadow: inset 2px 0 0 var(--fg); padding-left: 8px; margin-left: -8px; }
+@media (max-width: 600px) { .intro { font-size: 13.5px; } .cx a { min-height: 44px; } }
 .intro.off { opacity: 0; transform: translateY(6px); }
 /* textes du bas posés sur un bandeau blanc translucide, comme l'en-tête du site, pour rester lisibles sur les objets */
-.intro, .zhint { background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.intro { padding: 10px 14px 11px; margin-left: -14px; }
+.intro, .zhint { background: rgba(255, 255, 255, 0.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.intro { padding: 14px 16px 4px; margin-left: -16px; }
 .zhint { padding: 7px 12px; margin-right: -12px; }
 .zhint { position: fixed; z-index: 5; right: max(clamp(20px, 5vw, 120px), env(safe-area-inset-right, 0px)); bottom: max(22px, env(safe-area-inset-bottom, 0px)); margin: 0; color: var(--muted); font-size: 13px; letter-spacing: .05em; pointer-events: none; transition: opacity .5s ease; opacity: 0; }
 .embed .zhint { opacity: 1; }
@@ -95,7 +107,15 @@ header .back:hover { color: var(--fg); }
   <button type="submit" class="pf-send">Être informé de la sortie</button>
   <p class="pf-state" aria-live="polite"></p>
 </form>
-<div class="intro" id="intro"><b>Antoine Pruvost<br>designer d'objets</b><span id="intro-sub">Survolez un objet pour le découvrir, cliquez pour l'ouvrir</span></div>
+<nav class="intro" id="intro" aria-label="Dans l'atelier">
+  <p class="cx-head"><b>Antoine Pruvost</b><span>Designer d'objets</span></p>
+  <ul class="cx">
+    <li><a href="/#ani" data-ex="ani"><b>ANI</b><span>Tabouret, en cours d'édition</span></a></li>
+    <li><a href="/#impression-3d" data-ex="impression"><b>HYPAR</b><span>Cale-porte imprimé à la demande</span></a></li>
+    <li><a href="/#archive" data-ex="bureau"><b>Projets</b><span id="cx-proj">Tous mes projets</span></a></li>
+    <li><a href="#contact" data-ex="contact"><b>Contact</b><span>Écrire un message</span></a></li>
+  </ul>
+</nav>
 <p class="proto">Prototype</p>
 <div class="load" id="load">Chargement de l'espace…</div>
 
@@ -1496,6 +1516,30 @@ cv.addEventListener("pointermove", (e) => {
   tag.style.left = e.clientX + "px"; tag.style.top = (e.clientY - 8) + "px";
 });
 let tapped = null, tappedAt = 0;
+function openExhibit(ex) {
+  if (ex.isDesk) { zoomToScreen(() => { try { PARENT && PARENT.__pcGo && PARENT.__pcGo(); } catch (e) {} go("/#ordinateur"); }); return; }
+  if (ex.def.id === "ani" && startFly()) return;
+  if (ex.def.id === "impression" && openPrinter()) return;
+  go(ex.def.href);
+}
+/* Cartouche : survoler une ligne soulève l'objet dans la scène, la cliquer fait le même geste que cliquer l'objet */
+(function legend() {
+  const findEx = (id) => exhibits.find((e) => e.def.id === id || (id === "bureau" && e.isDesk));
+  try { const A = PARENT && PARENT.ARCHIVE; if (A && A.length) { const ys = A.map((p) => p.year).filter(Number); document.getElementById("cx-proj").textContent = A.length + " projets, " + Math.min(...ys) + "–" + Math.max(...ys); } } catch (e) {}
+  document.querySelectorAll(".cx a").forEach((a) => {
+    const id = a.dataset.ex;
+    const lift = (on) => { if (pview.on || zoom) return; const ex = on ? findEx(id) : null; exhibits.forEach((e) => (e.target = e === ex ? 1 : 0)); a.classList.toggle("hot", on); };
+    a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") lift(true); });
+    a.addEventListener("pointerleave", () => lift(false));
+    a.addEventListener("focus", () => lift(true)); a.addEventListener("blur", () => lift(false));
+    a.addEventListener("click", (e) => {
+      e.preventDefault(); if (pview.on || zoom) return;
+      if (id === "contact") { try { const f = PARENT.document.querySelector("footer.cfoot"); PARENT.scrollTo({ top: f.getBoundingClientRect().top + PARENT.scrollY, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); setTimeout(() => { const i = f.querySelector("input:not([type=hidden]):not([tabindex='-1'])"); i && i.focus({ preventScroll: true }); }, 700); } catch (er) {} return; }
+      const ex = findEx(id); if (!ex) { go(a.getAttribute("href")); return; }
+      if (TOUCH) { ex.pulseFrom = 0; ex.pulse = performance.now() + 420; setTimeout(() => openExhibit(ex), 280); } else openExhibit(ex);
+    });
+  });
+})();
 function release(e) {
   if (!dragging) return; dragging = false; cv.classList.remove("drag");
   hideIntro();
@@ -1504,12 +1548,7 @@ function release(e) {
     if (pview.on || !ex) return;
     if (ex.isLamp) { toggleLamp(); return; }
     // au doigt comme à la souris : un seul toucher ouvre l'objet ; au doigt, l'objet touché se soulève un instant avant de s'ouvrir
-    const open = () => {
-      if (ex.isDesk) { zoomToScreen(() => { try { PARENT && PARENT.__pcGo && PARENT.__pcGo(); } catch (e) {} go("/#ordinateur"); }); return; }
-      if (ex.def.id === "ani" && startFly()) return;
-      if (ex.def.id === "impression" && openPrinter()) return;
-      go(ex.def.href);
-    };
+    const open = () => openExhibit(ex);
     if (TOUCH && !ex.isMe) { ex.pulseFrom = 0; ex.pulse = performance.now() + 420; setTimeout(open, 280); } else open();
   }
 }
@@ -1694,7 +1733,7 @@ function closePrinter(fromHistory) {
   document.getElementById("pform").classList.remove("on"); pview.doorT = 0;
   setTimeout(() => {
     zoom = { t: 0, dur: 1.2, p0: camera.position.clone(), l0: pview.l1 || look.clone(), p1: pview.back.p, l1: pview.back.l, f0: PFOV, f1: FOV0, n0: camera.near, n1: 0.5, keep: true,
-      done: () => { pview.on = false; if (TOUCH) document.getElementById("intro").classList.remove("off"); if (printerGlow.front) printerGlow.front.visible = true; frameAll(); } };
+      done: () => { pview.on = false; document.getElementById("intro").classList.remove("off"); if (printerGlow.front) printerGlow.front.visible = true; frameAll(); } };
   }, 550);
 }
 (function () {
@@ -1805,6 +1844,7 @@ function groundAt(x, y) { _ray.setFromCamera(new THREE.Vector2(x, y), camera); r
 function frameAll() {
   const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
   camera.aspect = w / h; camera.updateProjectionMatrix();
+  look.x = LOOK0.x;   // le décalage pour le cartouche est recalculé à chaque recadrage
   if (!pview.on && !zoom && camera.near !== 0.5) { camera.near = 0.5; camera.updateProjectionMatrix(); }
   if (pview.on && !zoom) { camera.fov = PFOV; const { p1, l1, near } = printerPose(); camera.near = near; camera.updateProjectionMatrix(); pview.l1 = l1; camera.position.copy(p1); camera.lookAt(l1); return; }
   look.copy(LOOK0);
@@ -1843,6 +1883,24 @@ function frameAll() {
       camDist *= 1.02; placeCamera(); camera.updateMatrixWorld(true);
     }
   }
+  // écran en largeur : le cartouche est en bas à gauche ; on décale la scène vers la droite (et on recule si besoin)
+  // pour qu'aucun objet ne passe dessous
+  if (camera.aspect >= 1) {
+    try {
+      const r = document.getElementById("intro").getBoundingClientRect(), W = cv.clientWidth || innerWidth;
+      if (r.height) {
+        const boxes = exhibits.map((e) => new THREE.Box3().setFromObject(e.group)).concat([arcoRef.g, printerRef.g, tableRef.g].filter(Boolean).map((g) => new THREE.Box3().setFromObject(g))).filter((b) => !b.isEmpty());
+        const rect = (b) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < 8; i++) { const v = new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera); const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * h; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return { x0, y0, x1, y1 }; };
+        const over = () => boxes.some((b) => { const q = rect(b); return q.x0 < r.right + 28 && q.y1 > r.top - 20 && q.y0 < r.bottom; });
+        const outR = () => boxes.some((b) => rect(b).x1 > W - Math.max(48, W * 0.045));
+        for (let k = 0; k < 240; k++) {
+          const o = over(), q = outR(); if (!o && !q) break;
+          if (o && q) camDist *= 1.02; else if (o) look.x -= 0.02; else look.x += 0.015;   // trop à gauche : on pousse ; plus de place : on recule
+          placeCamera(); camera.updateMatrixWorld(true);
+        }
+      }
+    } catch (e) {}
+  }
   lookZ0 = look.z;
   // la zone où il se promène = ce que l'écran montre, moins une marge (il ne sort jamais du cadre)
   const fl = groundAt(-1, 0.86), fr = groundAt(1, 0.86), nl = groundAt(-1, -0.92);
@@ -1863,7 +1921,7 @@ if ("ResizeObserver" in window) new ResizeObserver(watchSize).observe(stage);
 /* ---------- Boucle ---------- */
 const clock = new THREE.Clock();
 const TOUCH = matchMedia("(hover: none)").matches;
-if (TOUCH) document.getElementById("intro-sub").textContent = "Touchez un objet pour l'ouvrir";
+
 let introOn = true;
 /* Sur téléphone : dès que le doigt touche ou fait défiler l'écran, tous les objets cliquables se soulèvent un instant */
 /* tant que le doigt reste posé ils flottent ; dès qu'on le lève, ils se reposent */
@@ -1915,8 +1973,7 @@ function renderOutline(lifted) {
   fx.mat.uniforms.amt.value = Math.min(1, Math.max(...lifted.map((e) => e.lift))) * 0.85;
   renderer.autoClear = false; renderer.render(fx.scene, fx.cam); renderer.autoClear = ac;
 }
-function hideIntro() { if (!introOn || TOUCH) return;   // sur téléphone et tablette, le petit texte de présentation reste affiché
-  introOn = false; document.getElementById("intro").classList.add("off"); }
+function hideIntro() {}   // le cartouche reste affiché : c'est la légende et la navigation de l'accueil
 addEventListener("wheel", hideIntro, { passive: true });
 let workshopLoading = true; // l'atelier est chargé dès le départ (on l'aperçoit déjà sur téléphone)
 function loop() {
