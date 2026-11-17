@@ -1313,7 +1313,7 @@ footer.cfoot { display: block; margin: clamp(96px, 11vw, 180px) calc(-1 * var(--
     document.title = "Antoinepruvostobjects";
     var sec = mk("section", "home3d");
     var fr = document.createElement("iframe");
-    var MUSEE_V = "78"; // à changer à chaque mise à jour de l’espace 3D, pour que les navigateurs ne gardent pas l’ancienne version
+    var MUSEE_V = "79"; // à changer à chaque mise à jour de l’espace 3D, pour que les navigateurs ne gardent pas l’ancienne version
     fr.src = "musee.html?embed=1&v=" + MUSEE_V; fr.setAttribute("aria-label", "Espace d'exposition en 3D : survolez un objet, cliquez pour l'ouvrir");
     fr.setAttribute("allow", "fullscreen");
     sec.appendChild(fr); view.appendChild(sec);
@@ -1676,6 +1676,7 @@ footer.cfoot { display: block; margin: clamp(96px, 11vw, 180px) calc(-1 * var(--
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
@@ -1798,7 +1799,7 @@ window.__mountViewer = function (o) {
   function parseB64(b64) {
     var bin = atob(b64), len = bin.length, buf = new Uint8Array(len);
     for (var k = 0; k < len; k++) buf[k] = bin.charCodeAt(k);
-    new GLTFLoader().parse(buf.buffer, "", onModel, function () {});
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf.buffer, "", onModel, function () {});
   }
   /* Pièce en fibre de verre et époxy : tissu de verre plaqué sur la forme (projection sur trois axes), vernis brillant par-dessus */
   function fibreMaterial() {
@@ -1888,7 +1889,7 @@ window.__mountViewer = function (o) {
     else { var ss = document.createElement("script"); ss.src = o.stl; ss.onload = function () { if (window.__STL[o.name]) fromB64(); }; document.head.appendChild(ss); }
   } else if (/\.glb$/.test(o.model)) {
     /* modèle .glb (le même fichier que l'espace 3D d'accueil, déjà en cache si on vient de là) */
-    fetch(o.model).then(function (r) { return r.arrayBuffer(); }).then(function (buf) { if (!disposed) new GLTFLoader().parse(buf, "", onModel, function () {}); }).catch(function () {});
+    fetch(o.model).then(function (r) { return r.arrayBuffer(); }).then(function (buf) { if (!disposed) new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf, "", onModel, function () {}); }).catch(function () {});
   } else if (window.__GLB[o.name]) parseB64(window.__GLB[o.name]);
   else {
     var sc = document.createElement("script"); sc.src = o.model;
