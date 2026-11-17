@@ -855,9 +855,12 @@ footer.cfoot { display: block; margin: clamp(96px, 11vw, 180px) calc(-1 * var(--
     });
     return n;
   }
+  /* Photos : version WebP (même taille, environ 60 % plus légère) ; si elle manque, retour à l'original */
+  function webp(src) { return /\.(jpe?g|png)$/i.test(src || "") && !/^(favicon|apple-touch|og-image|instagram)/.test(src) ? src.replace(/\.(jpe?g|png)$/i, ".webp") : src; }
   function img(src, alt) {
-    var i = document.createElement("img");
-    i.src = src; i.alt = alt || ""; i.decoding = "async";
+    var i = document.createElement("img"), w = webp(src);
+    if (w !== src) i.onerror = function () { i.onerror = null; i.src = src; };
+    i.src = w; i.alt = alt || ""; i.decoding = "async";
     return i;
   }
 
@@ -1295,7 +1298,7 @@ footer.cfoot { display: block; margin: clamp(96px, 11vw, 180px) calc(-1 * var(--
       a.appendChild(mk("span", "an", p.title));
       a.appendChild(mk("span", "ak", p.kind));
       a.appendChild(mk("span", "ay", String(p.year)));
-      a.addEventListener("mouseenter", function () { pim.src = p.cover; pim.style.objectPosition = p.pos || "50% 50%"; peek.classList.add("on"); });
+      a.addEventListener("mouseenter", function () { pim.src = webp(p.cover); pim.style.objectPosition = p.pos || "50% 50%"; peek.classList.add("on"); });
       a.addEventListener("mouseleave", function () { peek.classList.remove("on"); });
       li.appendChild(a); ul.appendChild(li);
     });
