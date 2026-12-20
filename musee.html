@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>(function(){var k=function(e){if((e.ctrlKey||e.metaKey)&&/^(\+|-|=|0|_)$/.test(e.key))e.preventDefault()};addEventListener("keydown",k);addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});var last=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-last<300&&e.cancelable)e.preventDefault();last=n},{passive:false});document.addEventListener("touchmove",function(e){if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false})})();</script><style>html{touch-action:pan-x pan-y}</style>
 <title>Accueil 3D (prototype) | Antoinepruvostobjects</title>
+<!-- les modèles se téléchargent tout de suite, en même temps que le moteur 3D -->
+<link rel="preload" href="models/avatar.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/chair.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/computer.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/ani.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/arco.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/box1.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/box2.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/hypar-print.json?v=1" as="fetch" crossorigin>
 <meta name="robots" content="noindex">
 <style>
 /* Prototype de l'accueil : un sol blanc vu en plongée, les objets posés à l'échelle, un visiteur de 1,83 m qui se promène. */
@@ -1958,6 +1967,7 @@ Promise.all([loadAni(), loadDesk(), loadParcels(), loadPrinter(), loadAvatar(), 
   exhibits.forEach((e) => (e.baseY = e.inner.position.y));
   resize();
   document.getElementById("load").classList.add("off");
+  try { if (PARENT && PARENT.__loadViewer) setTimeout(PARENT.__loadViewer, 2500); } catch (e) {}   // la visionneuse des pages produit, en arrière-plan
   setTimeout(hideIntro, 12000);
   // au chargement, les objets cliquables se soulèvent un à un, pour montrer qu'ils s'ouvrent
   const seq = exhibits.filter((e) => !e.def.y && !e.isMe && !e.def.decor);
